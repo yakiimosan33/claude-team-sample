@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STATIC COFFIN — Unplug or Die</title>
+  <meta name="description" content="We hate the screen. We can't stop staring. STATIC COFFIN — Tokyo punk from Kamata.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================
+       CSS VARIABLES
+       ======================================== */
+    :root {
+      --color-void: #050505;
+      --color-abyss: #030303;
+      --color-ash: #1A1A1A;
+      --color-bone: #E0E0E0;
+      --color-static: #39FF14;
+      --color-alert: #FF0000;
+      --color-smoke: #666666;
+      --font-heading: 'Space Grotesk', sans-serif;
+      --font-body: 'IBM Plex Mono', monospace;
+    }
+
+    /* ========================================
+       RESET & BASE
+       ======================================== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background: var(--color-void);
+      color: var(--color-bone);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--color-bone);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--color-static);
+    }
+
+    ::selection {
+      background: var(--color-bone);
+      color: var(--color-void);
+    }
+
+    /* ========================================
+       SECTION HEADINGS
+       ======================================== */
+    .section-heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .section-heading {
+        font-size: 1.75rem;
+      }
+    }
+
+    /* ========================================
+       XEROX NOISE TEXTURE
+       ======================================== */
+    .xerox-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      opacity: 0.04;
+      pointer-events: none;
+      mix-blend-mode: overlay;
+    }
+
+    /* ========================================
+       NAVIGATION — DESKTOP
+       ======================================== */
+    .nav-desktop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      background: rgba(5, 5, 5, 0.9);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 0.75rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-logo {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0.7;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: var(--color-static);
+    }
+
+    .nav-links a.active {
+      opacity: 1;
+      color: var(--color-smoke);
+    }
+
+    @media (max-width: 768px) {
+      .nav-desktop {
+        display: none;
+      }
+    }
+
+    /* ========================================
+       NAVIGATION — MOBILE BOTTOM TAB
+       ======================================== */
+    .nav-mobile {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .nav-mobile {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 90;
+        background: rgba(5, 5, 5, 0.85);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        justify-content: center;
+        gap: 3rem;
+        padding: 0.75rem 1rem;
+      }
+
+      .nav-mobile a {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        opacity: 0.6;
+        transition: opacity 0.2s ease, color 0.2s ease;
+      }
+
+      .nav-mobile a:hover,
+      .nav-mobile a.active {
+        opacity: 1;
+        color: var(--color-static);
+      }
+    }
+
+    /* ========================================
+       SECTION BASE
+       ======================================== */
+    .section {
+      padding: 6rem 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        padding: 4rem 1.25rem;
+      }
+    }
+
+    /* ========================================
+       HERO
+       ======================================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 5rem;
+      background: var(--color-void);
+      position: relative;
+    }
+
+    .hero-band-name {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+      transform: skewX(-1.5deg);
+      margin-bottom: 1rem;
+    }
+
+    .hero-band-name .static-text {
+      opacity: 0.4;
+      display: inline;
+    }
+
+    .hero-band-name .coffin-text {
+      opacity: 1;
+      display: inline;
+    }
+
+    .hero-slogan {
+      font-family: var(--font-body);
+      font-size: 1.5rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+      opacity: 0.8;
+    }
+
+    .hero-headline {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--color-smoke);
+      margin-bottom: 3rem;
+      max-width: 480px;
+      line-height: 1.8;
+    }
+
+    .listen-btn {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--color-bone);
+      background: none;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.1em;
+      padding: 0.5rem 0;
+      transition: color 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    .listen-btn::before {
+      content: '> ';
+      color: var(--color-smoke);
+    }
+
+    .listen-btn::after {
+      content: '_';
+      animation: blink 1s step-end infinite;
+      color: var(--color-static);
+    }
+
+    .listen-btn:hover {
+      color: var(--color-static);
+      text-shadow: 0 0 8px rgba(57, 255, 20, 0.4);
+    }
+
+    .hero-cta-sub {
+      font-size: 0.75rem;
+      color: var(--color-smoke);
+      margin-top: 0.75rem;
+      font-style: italic;
+    }
+
+    @media (max-width: 768px) {
+      .hero-band-name {
+        font-size: 2.5rem;
+      }
+      .hero-slogan {
+        font-size: 1.125rem;
+      }
+    }
+
+    /* ========================================
+       BROKEN QR CODE DIVIDER
+       ======================================== */
+    .qr-divider {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto;
+      opacity: 0.12;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      gap: 1px;
+    }
+
+    .qr-divider span {
+      background: var(--color-bone);
+    }
+
+    .qr-divider span.empty {
+      background: transparent;
+    }
+
+    /* ========================================
+       MUSIC SECTION
+       ======================================== */
+    .music-section {
+      background: var(--color-void);
+    }
+
+    .music-section .section-heading {
+      transform: skewX(-1deg);
+    }
+
+    .track-list {
+      list-style: none;
+      margin-top: 2rem;
+    }
+
+    .track-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .track-item:last-child {
+      border-bottom: none;
+    }
+
+    .track-number {
+      color: var(--color-smoke);
+      font-size: 0.75rem;
+      width: 2rem;
+      flex-shrink: 0;
+    }
+
+    .track-info {
+      flex: 1;
+    }
+
+    .track-title {
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .track-desc {
+      font-size: 0.75rem;
+      color: var(--color-smoke);
+      margin-top: 0.25rem;
+    }
+
+    .track-duration {
+      font-size: 0.75rem;
+      color: var(--color-smoke);
+      flex-shrink: 0;
+      margin-left: 1rem;
+    }
+
+    .player-container {
+      background: var(--color-ash);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 1.5rem;
+      margin-top: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .player-bar {
+      flex: 1;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      position: relative;
+    }
+
+    .player-bar::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 35%;
+      height: 100%;
+      background: var(--color-bone);
+    }
+
+    .player-time {
+      font-size: 0.75rem;
+      color: var(--color-smoke);
+      flex-shrink: 0;
+    }
+
+    .player-play {
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 6px 0 6px 10px;
+      border-color: transparent transparent transparent var(--color-bone);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .music-cta {
+      font-size: 0.75rem;
+      color: var(--color-smoke);
+      font-style: italic;
+      margin-top: 2rem;
+    }
+
+    /* ========================================
+       ABOUT SECTION
+       ======================================== */
+    .about-section {
+      background: var(--color-void);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-section .section-heading {
+      transform: skewX(-2deg);
+    }
+
+    .about-bio-en {
+      font-size: 1rem;
+      font-style: italic;
+      margin-bottom: 2rem;
+      line-height: 1.8;
+      color: var(--color-bone);
+    }
+
+    .about-bio-jp {
+      font-size: 0.875rem;
+      color: var(--color-smoke);
+      margin-bottom: 3rem;
+      line-height: 2;
+    }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .member-card {
+      text-align: center;
+    }
+
+    .member-photo {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 0.75rem;
+      background: var(--color-ash);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .member-photo::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+      filter: contrast(3) brightness(0.2) grayscale(1);
+    }
+
+    .member-photo::after {
+      content: '[REDACTED]';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-5deg);
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      color: var(--color-smoke);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .member-name {
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .member-role {
+      font-size: 0.75rem;
+      color: var(--color-smoke);
+    }
+
+    /* ========================================
+       SCROLL INTERRUPT
+       ======================================== */
+    .scroll-interrupt {
+      background: linear-gradient(to bottom, var(--color-void), var(--color-abyss), var(--color-void));
+      padding: 6rem 1.5rem;
+      text-align: center;
+    }
+
+    .scroll-interrupt p {
+      font-size: 0.75rem;
+      color: var(--color-smoke);
+      opacity: 0;
+      transition: opacity 3s ease-in;
+    }
+
+    .scroll-interrupt p.visible {
+      opacity: 1;
+    }
+
+    /* ========================================
+       LIVE SECTION
+       ======================================== */
+    .live-section {
+      background: var(--color-void);
+    }
+
+    .live-section .section-heading {
+      transform: skewX(-1.5deg);
+    }
+
+    .live-list {
+      margin-top: 2rem;
+    }
+
+    .live-item {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .live-item {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+    }
+
+    .live-date {
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .live-venue {
+      font-size: 0.875rem;
+    }
+
+    .live-venue-name {
+      font-weight: 700;
+    }
+
+    .live-venue-detail {
+      font-size: 0.75rem;
+      color: var(--color-smoke);
+      margin-top: 0.25rem;
+    }
+
+    .live-meta {
+      font-size: 0.75rem;
+      color: var(--color-smoke);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 768px) {
+      .live-meta {
+        text-align: left;
+      }
+    }
+
+    .live-label-upcoming {
+      font-size: 0.625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--color-smoke);
+      margin-bottom: 1rem;
+    }
+
+    .live-label-past {
+      font-size: 0.625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--color-smoke);
+      margin-top: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    .live-item.past {
+      opacity: 0.4;
+    }
+
+    .live-cta {
+      font-size: 0.75rem;
+      color: var(--color-smoke);
+      font-style: italic;
+      margin-top: 2rem;
+    }
+
+    /* ========================================
+       3:AM SECTION
+       ======================================== */
+    .section-3am {
+      background: var(--color-abyss);
+      padding: 12rem 1.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .section-3am .question {
+      font-family: var(--font-body);
+      font-size: 1.125rem;
+      color: var(--color-bone);
+      margin-bottom: 6rem;
+      opacity: 0;
+      transition: opacity 1.5s ease-in;
+    }
+
+    .section-3am .question.visible {
+      opacity: 1;
+    }
+
+    .section-3am .confession-item {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--color-smoke);
+      font-style: italic;
+      margin-bottom: 4rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      opacity: 0;
+      transition: opacity 2s ease-in;
+    }
+
+    .section-3am .confession-item.visible {
+      opacity: 1;
+    }
+
+    .section-3am .confession-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--color-static);
+      animation: blink 1s step-end infinite;
+      margin-left: 4px;
+      vertical-align: text-bottom;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* ========================================
+       CONTACT SECTION
+       ======================================== */
+    .contact-section {
+      background: var(--color-void);
+    }
+
+    .contact-section .section-heading {
+      transform: skewX(-1deg);
+    }
+
+    .subscribe-block {
+      margin-bottom: 3rem;
+    }
+
+    .subscribe-label {
+      font-size: 0.75rem;
+      color: var(--color-smoke);
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+
+    .subscribe-form {
+      display: flex;
+      gap: 0;
+      max-width: 400px;
+    }
+
+    .subscribe-input {
+      flex: 1;
+      background: var(--color-ash);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-right: none;
+      padding: 0.75rem 1rem;
+      color: var(--color-bone);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      outline: none;
+    }
+
+    .subscribe-input::placeholder {
+      color: var(--color-smoke);
+      opacity: 0.5;
+    }
+
+    .subscribe-input:focus {
+      border-color: var(--color-smoke);
+    }
+
+    .subscribe-btn {
+      background: var(--color-ash);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--color-bone);
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      padding: 0.75rem 1.25rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .subscribe-btn:hover {
+      background: var(--color-bone);
+      color: var(--color-void);
+    }
+
+    .social-block {
+      margin-bottom: 3rem;
+    }
+
+    .social-label {
+      font-size: 0.75rem;
+      color: var(--color-smoke);
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .social-links a {
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.6;
+    }
+
+    .social-links a:hover {
+      opacity: 1;
+    }
+
+    .booking-block {
+      margin-top: 2rem;
+    }
+
+    .booking-label {
+      font-size: 0.625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--color-smoke);
+      margin-bottom: 0.5rem;
+    }
+
+    .booking-email {
+      font-size: 0.875rem;
+    }
+
+    /* ========================================
+       FOOTER
+       ======================================== */
+    .site-footer {
+      background: var(--color-void);
+      padding: 4rem 2rem 6rem;
+      text-align: center;
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--color-smoke);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-statement {
+      font-size: 0.75rem;
+      color: var(--color-smoke);
+      font-style: italic;
+      margin-bottom: 4rem;
+      opacity: 0.6;
+    }
+
+    .footer-goodbye {
+      font-size: 0.625rem;
+      color: var(--color-smoke);
+      opacity: 0.3;
+    }
+
+    @media (max-width: 768px) {
+      .site-footer {
+        padding-bottom: 5rem;
+      }
+    }
+
+    /* ========================================
+       FAKE COOKIE BANNER
+       ======================================== */
+    .fake-cookie {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: var(--color-ash);
+      border-top: 1px solid var(--color-alert);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .fake-cookie p {
+      font-size: 0.75rem;
+      color: var(--color-bone);
+      flex: 1;
+    }
+
+    .fake-cookie-dismiss {
+      font-family: var(--font-body);
+      font-size: 0.625rem;
+      color: var(--color-smoke);
+      background: none;
+      border: 1px solid var(--color-smoke);
+      padding: 0.35rem 0.75rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      flex-shrink: 0;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .fake-cookie-dismiss:hover {
+      border-color: var(--color-bone);
+      color: var(--color-bone);
+    }
+
+    .fake-cookie.hidden {
+      display: none;
+    }
+
+    /* ========================================
+       FADE-IN ANIMATION UTILITY
+       ======================================== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== DESKTOP NAVIGATION ====== -->
+  <nav class="nav-desktop" role="navigation" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo">STATIC COFFIN</a>
+    <ul class="nav-links">
+      <li><a href="#music" data-section="music">Music</a></li>
+      <li><a href="#about" data-section="about">About</a></li>
+      <li><a href="#live" data-section="live">Live</a></li>
+      <li><a href="#3am" data-section="3am">3:AM</a></li>
+      <li><a href="#contact" data-section="contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ====== MOBILE NAVIGATION ====== -->
+  <nav class="nav-mobile" role="navigation" aria-label="Mobile navigation">
+    <a href="#music" data-section="music">Music</a>
+    <a href="#live" data-section="live">Live</a>
+    <a href="#3am" data-section="3am">3:AM</a>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <section id="hero" class="hero section">
+    <div class="xerox-overlay"></div>
+    <h1 class="hero-band-name">
+      <span class="static-text">STATIC</span> <span class="coffin-text">COFFIN</span>
+    </h1>
+    <p class="hero-slogan">Unplug or Die</p>
+    <p class="hero-headline">THE SYSTEM IS WATCHING. WE'RE WATCHING BACK.</p>
+    <button class="listen-btn" onclick="document.getElementById('music').scrollIntoView({behavior:'smooth'})">LISTEN</button>
+    <p class="hero-cta-sub">Press play. You weren't doing anything important anyway.</p>
+  </section>
+
+  <!-- ====== QR DIVIDER ====== -->
+  <div class="qr-divider" aria-hidden="true">
+    <span></span><span class="empty"></span><span></span><span></span><span class="empty"></span><span></span><span class="empty"></span><span></span>
+    <span class="empty"></span><span></span><span class="empty"></span><span></span><span></span><span class="empty"></span><span></span><span class="empty"></span>
+    <span></span><span></span><span></span><span class="empty"></span><span></span><span></span><span class="empty"></span><span class="empty"></span>
+    <span class="empty"></span><span class="empty"></span><span></span><span></span><span class="empty"></span><span class="empty"></span><span></span><span></span>
+    <span></span><span class="empty"></span><span class="empty"></span><span></span><span></span><span class="empty"></span><span class="empty"></span><span></span>
+    <span class="empty"></span><span></span><span></span><span class="empty"></span><span class="empty"></span><span></span><span></span><span class="empty"></span>
+    <span></span><span class="empty"></span><span></span><span></span><span class="empty"></span><span></span><span class="empty"></span><span></span>
+    <span></span><span></span><span class="empty"></span><span class="empty"></span><span></span><span class="empty"></span><span></span><span class="empty"></span>
+  </div>
+
+  <!-- ====== MUSIC ====== -->
+  <section id="music" class="section music-section">
+    <h2 class="section-heading fade-in">Music</h2>
+
+    <div class="player-container fade-in">
+      <div class="player-play"></div>
+      <div class="player-bar"></div>
+      <span class="player-time">1:47 / 3:22</span>
+    </div>
+
+    <ul class="track-list">
+      <li class="track-item fade-in">
+        <span class="track-number">01</span>
+        <div class="track-info">
+          <div class="track-title">STATIC PRAYER</div>
+          <div class="track-desc">画面に祈っても誰も応えない</div>
+        </div>
+        <span class="track-duration">3:22</span>
+      </li>
+      <li class="track-item fade-in">
+        <span class="track-number">02</span>
+        <div class="track-info">
+          <div class="track-title">DOOM SCROLL</div>
+          <div class="track-desc">親指が止まらない、脳が溶ける</div>
+        </div>
+        <span class="track-duration">2:48</span>
+      </li>
+      <li class="track-item fade-in">
+        <span class="track-number">03</span>
+        <div class="track-info">
+          <div class="track-title">NOTIFICATION SICKNESS</div>
+          <div class="track-desc">通知音が心臓の音に聞こえる夜</div>
+        </div>
+        <span class="track-duration">4:01</span>
+      </li>
+      <li class="track-item fade-in">
+        <span class="track-number">04</span>
+        <div class="track-info">
+          <div class="track-title">KAMATA DISCHARGE</div>
+          <div class="track-desc">蒲田の路地裏で回路がショートした</div>
+        </div>
+        <span class="track-duration">2:15</span>
+      </li>
+      <li class="track-item fade-in">
+        <span class="track-number">05</span>
+        <div class="track-info">
+          <div class="track-title">UNPLUG</div>
+          <div class="track-desc">最後の曲。コードを抜け。</div>
+        </div>
+        <span class="track-duration">5:33</span>
+      </li>
+    </ul>
+
+    <p class="music-cta fade-in">Stream it. We know you won't pay. We wouldn't either.</p>
+  </section>
+
+  <!-- ====== ABOUT ====== -->
+  <section id="about" class="section about-section">
+    <div class="xerox-overlay"></div>
+    <h2 class="section-heading fade-in">About</h2>
+
+    <p class="about-bio-en fade-in">
+      "We hate the screen. We can't stop staring. Born in the gutters of Tokyo,
+      STATIC COFFIN is the sound of a generation drowning in the noise they built themselves."
+    </p>
+
+    <div class="about-bio-jp fade-in">
+      <p>2019年、蒲田。STATIC COFFINはここで生まれた。</p>
+      <p style="margin-top:1.5rem;">コロナ禍でライブハウスが次々と閉じていく中、俺たちは止まらなかった。路上で、廃工場で、誰も見ていない配信で、音を鳴らし続けた。でも本当の敵はウイルスじゃなかった。毎朝ベッドの中でスマホに手を伸ばす自分自身だった。</p>
+      <p style="margin-top:1.5rem;">蒲田は綺麗な街じゃない。でもここには嘘がない。飾らない、媚びない、最適化されていない。俺たちの音もそうありたい。</p>
+    </div>
+
+    <div class="members-grid fade-in">
+      <div class="member-card">
+        <div class="member-photo"></div>
+        <div class="member-name">REN</div>
+        <div class="member-role">Vocals / Guitar</div>
+      </div>
+      <div class="member-card">
+        <div class="member-photo"></div>
+        <div class="member-name">YUKI</div>
+        <div class="member-role">Bass</div>
+      </div>
+      <div class="member-card">
+        <div class="member-photo"></div>
+        <div class="member-name">TETSUO</div>
+        <div class="member-role">Guitar</div>
+      </div>
+      <div class="member-card">
+        <div class="member-photo"></div>
+        <div class="member-name">MAI</div>
+        <div class="member-role">Drums</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SCROLL INTERRUPT ====== -->
+  <div class="scroll-interrupt" id="interrupt">
+    <p>You've been scrolling for a while.</p>
+  </div>
+
+  <!-- ====== QR DIVIDER ====== -->
+  <div class="qr-divider" aria-hidden="true">
+    <span class="empty"></span><span></span><span></span><span class="empty"></span><span></span><span class="empty"></span><span></span><span></span>
+    <span></span><span class="empty"></span><span></span><span></span><span class="empty"></span><span></span><span class="empty"></span><span class="empty"></span>
+    <span></span><span></span><span class="empty"></span><span></span><span></span><span class="empty"></span><span></span><span></span>
+    <span class="empty"></span><span></span><span class="empty"></span><span class="empty"></span><span></span><span></span><span class="empty"></span><span></span>
+    <span></span><span></span><span></span><span class="empty"></span><span class="empty"></span><span></span><span></span><span class="empty"></span>
+    <span class="empty"></span><span class="empty"></span><span></span><span></span><span></span><span class="empty"></span><span class="empty"></span><span></span>
+    <span></span><span class="empty"></span><span class="empty"></span><span></span><span class="empty"></span><span></span><span></span><span class="empty"></span>
+    <span class="empty"></span><span></span><span></span><span class="empty"></span><span></span><span></span><span class="empty"></span><span></span>
+  </div>
+
+  <!-- ====== LIVE ====== -->
+  <section id="live" class="section live-section">
+    <h2 class="section-heading fade-in">Live</h2>
+
+    <div class="live-label-upcoming fade-in">Upcoming</div>
+
+    <div class="live-list">
+      <div class="live-item fade-in">
+        <div class="live-date">2025.03.15 SAT</div>
+        <div class="live-venue">
+          <div class="live-venue-name">Studio 246 蒲田</div>
+          <div class="live-venue-detail">東京都大田区蒲田 — w/ NERVE DUMP, CRAWL SPACE</div>
+        </div>
+        <div class="live-meta">OPEN 18:00 / START 18:30<br>&yen;2,000 + 1D</div>
+      </div>
+      <div class="live-item fade-in">
+        <div class="live-date">2025.04.05 SAT</div>
+        <div class="live-venue">
+          <div class="live-venue-name">Earthdom 高円寺</div>
+          <div class="live-venue-detail">東京都杉並区高円寺 — w/ TBA</div>
+        </div>
+        <div class="live-meta">OPEN 19:00 / START 19:30<br>&yen;2,500 + 1D</div>
+      </div>
+      <div class="live-item fade-in">
+        <div class="live-date">2025.04.19 SAT</div>
+        <div class="live-venue">
+          <div class="live-venue-name">二万電圧 高円寺</div>
+          <div class="live-venue-detail">東京都杉並区高円寺 — STATIC COFFIN one-man</div>
+        </div>
+        <div class="live-meta">OPEN 18:30 / START 19:00<br>&yen;3,000 + 1D</div>
+      </div>
+    </div>
+
+    <div class="live-label-past fade-in">Past</div>
+    <div class="live-list">
+      <div class="live-item past fade-in">
+        <div class="live-date">2025.02.01 SAT</div>
+        <div class="live-venue">
+          <div class="live-venue-name">THREE 下北沢</div>
+          <div class="live-venue-detail">東京都世田谷区北沢</div>
+        </div>
+        <div class="live-meta">終了</div>
+      </div>
+      <div class="live-item past fade-in">
+        <div class="live-date">2025.01.11 SAT</div>
+        <div class="live-venue">
+          <div class="live-venue-name">Club Goodman 秋葉原</div>
+          <div class="live-venue-detail">東京都千代田区外神田</div>
+        </div>
+        <div class="live-meta">終了</div>
+      </div>
+    </div>
+
+    <p class="live-cta fade-in">Show up. Your phone can wait. (It won't.)</p>
+  </section>
+
+  <!-- ====== FADE TRANSITION TO 3:AM ====== -->
+  <div style="height: 8rem; background: linear-gradient(to bottom, var(--color-void), var(--color-abyss));" aria-hidden="true"></div>
+
+  <!-- ====== 3:AM ====== -->
+  <section id="3am" class="section-3am">
+    <p class="question">What's the first thing you do when you wake up?</p>
+
+    <div class="confession-item">
+      "I checked my phone 47 times yesterday. I counted."
+    </div>
+
+    <div class="confession-item">
+      "I wrote a song about surveillance on a laptop made in a factory I'd never visit."
+    </div>
+
+    <div class="confession-item">
+      "I told everyone to unplug. Then I posted it on Instagram."
+    </div>
+
+    <div class="confession-item">
+      "Sometimes the notification sound plays in my dreams."
+      <span class="cursor-blink"></span>
+    </div>
+  </section>
+
+  <!-- ====== CONTACT ====== -->
+  <section id="contact" class="section contact-section">
+    <h2 class="section-heading fade-in">Contact</h2>
+
+    <div class="subscribe-block fade-in">
+      <p class="subscribe-label">Another inbox you'll never read. Subscribe anyway.</p>
+      <form class="subscribe-form" onsubmit="event.preventDefault(); this.querySelector('input').value='Subscribed. Now go outside.'; this.querySelector('button').textContent='DONE';">
+        <input type="email" class="subscribe-input" placeholder="your@email.com" required>
+        <button type="submit" class="subscribe-btn">Send</button>
+      </form>
+    </div>
+
+    <div class="social-block fade-in">
+      <p class="social-label">Follow us. We already hate ourselves for asking.</p>
+      <div class="social-links">
+        <a href="#" onclick="event.preventDefault()">Instagram</a>
+        <a href="#" onclick="event.preventDefault()">Twitter</a>
+        <a href="#" onclick="event.preventDefault()">Bandcamp</a>
+      </div>
+    </div>
+
+    <div class="booking-block fade-in">
+      <div class="booking-label">Booking / Press</div>
+      <a href="mailto:staticcoffin@gmail.com" class="booking-email">staticcoffin@gmail.com</a>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="site-footer">
+    <p class="footer-copy">&copy; 2025 STATIC COFFIN. 蒲田.</p>
+    <p class="footer-statement">This website shouldn't exist. Neither should your screen time.</p>
+    <p class="footer-goodbye">Still here? Go to sleep.</p>
+  </footer>
+
+  <!-- ====== FAKE COOKIE BANNER ====== -->
+  <div class="fake-cookie" id="fakeCookie">
+    <p>This site doesn't use cookies. Tracking you is the government's job.</p>
+    <button class="fake-cookie-dismiss" onclick="document.getElementById('fakeCookie').classList.add('hidden')">[FINE]</button>
+  </div>
+
+  <!-- ====== JAVASCRIPT ====== -->
+  <script>
+    (function() {
+      // ---- Intersection Observer: fade-in elements ----
+      const fadeEls = document.querySelectorAll('.fade-in');
+      const fadeObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            fadeObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      fadeEls.forEach(function(el) { fadeObserver.observe(el); });
+
+      // ---- Intersection Observer: 3:AM section elements ----
+      var amQuestion = document.querySelector('.section-3am .question');
+      var amConfessions = document.querySelectorAll('.section-3am .confession-item');
+
+      var amObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            amObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      if (amQuestion) amObserver.observe(amQuestion);
+      amConfessions.forEach(function(el) { amObserver.observe(el); });
+
+      // ---- Scroll interrupt: show once ----
+      var interruptEl = document.querySelector('.scroll-interrupt p');
+      var interruptShown = false;
+      var interruptObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting && !interruptShown) {
+            interruptShown = true;
+            entry.target.classList.add('visible');
+            interruptObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      if (interruptEl) interruptObserver.observe(interruptEl);
+
+      // ---- Active nav link tracking ----
+      var sections = document.querySelectorAll('section[id]');
+      var navLinks = document.querySelectorAll('.nav-links a[data-section], .nav-mobile a[data-section]');
+
+      var navObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            var id = entry.target.getAttribute('id');
+            navLinks.forEach(function(link) {
+              if (link.getAttribute('data-section') === id) {
+                link.classList.add('active');
+              } else {
+                link.classList.remove('active');
+              }
+            });
+          }
+        });
+      }, { threshold: 0.3, rootMargin: '-20% 0px -60% 0px' });
+
+      sections.forEach(function(s) { navObserver.observe(s); });
+    })();
+  </script>
+
+</body>
+</html>
